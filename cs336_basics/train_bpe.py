@@ -80,7 +80,7 @@ def train_bpe(
     # 2. 计算 Chunk 边界
     # ==================================================
 
-    num_processes = 4 # Worker 进程数量
+    num_processes = 2 # Worker 进程数量
     num_chunks = 8     # 期望划分的 Chunk 数量
 
     with open(input_path, "rb") as f:
@@ -107,18 +107,6 @@ def train_bpe(
         for start, end in zip(boundaries[:-1], boundaries[1:])
     ]
 
-    # 如果只有一个 Chunk，则直接执行，避免创建进程池的开销
-    if len(tasks) <= 1:
-        results = [pre_tokenize_chunk(task) for task in tasks]
-    else:
-        # 创建进程池，将任务分配给多个 Worker
-        # Worker 数量不超过实际 Chunk 任务数量
-        with Pool(processes=min(num_processes, len(tasks))) as pool:
-            # 并行执行所有 Chunk 的预分词任务
-            # results 为各个 Chunk 返回的 Counter 组成的列表
-            results = pool.map(pre_tokenize_chunk, tasks)
-
-
     # ==================================================
     # 4. 汇总所有 Chunk 的 pre-token 频率
     # ==================================================
@@ -126,11 +114,31 @@ def train_bpe(
     # 创建全局 Counter
     pre_token_counts = Counter()
 
-    # 遍历每个 Chunk 返回的局部 Counter
-    for counts in results:
-        # 将局部 Counter 的频率累加到全局 Counter
-        # 相同的 key 会累加，而不是覆盖
-        pre_token_counts.update(counts)
+    if len(tasks) <= 1:
+        # 只有一个 Chunk 时，直接执行
+        for task in tasks:
+            counts = pre_tokenize_chunk(task)
+            pre_token_counts.update(counts)
+            del counts
+
+    else:
+        # 使用进程池并行处理 Chunk
+        with Pool(processes=min(num_processes, len(tasks))) as pool:
+
+            # 流式汇总：
+            # 每完成一个 Chunk，就立即汇总其统计结果
+            # 如果到最后才汇总 Chunk 然后更新 pre_token_counts
+            # 汇总过程中，8 个局部 Counter 和全局 pre_token_counts 会同时占用内存
+            # 最后的 del results 虽然可以释放局部 Counter，但不能降低汇总过程中的内存峰值
+            for counts in pool.imap_unordered( # imap_unordered(): 按任务完成情况逐个获取结果
+                pre_tokenize_chunk,
+                tasks,
+                chunksize=1
+            ):
+                pre_token_counts.update(counts)
+
+                # 释放当前 Chunk 的局部统计结果
+                del counts
 
 
     # ==================================================
