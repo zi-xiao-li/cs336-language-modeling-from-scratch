@@ -134,32 +134,41 @@ def train_bpe(
 
 
     # ==================================================
-    # 5. BPE迭代合并
+    # 5. BPE迭代合并（V3: 增量更新）
     # ==================================================
+
+    # --------------------------------------------------
+    # 5.1 初始化 pair_counts 和反向索引（只执行一次）
+    # --------------------------------------------------
+
+    pair_counts = Counter()
+    pair_to_pretokens = {}
+
+    for tokens, freq in pre_token_counts.items():
+
+        # 统计当前 pre-token 中每种相邻 pair 的出现次数
+        local_counts = Counter(zip(tokens, tokens[1:]))
+
+        for pair, count in local_counts.items():
+
+            # 更新全局 pair 频率
+            pair_counts[pair] += count * freq
+
+            # 建立反向索引：记录包含当前 pair 的 pre-token
+            pair_to_pretokens.setdefault(pair, set()).add(tokens)
+
+    # --------------------------------------------------
+    # 5.2 BPE 迭代合并
+    # --------------------------------------------------
 
     while len(vocab) < vocab_size: # vocab_size: 最终词表的最大大小
 
-        # --------------------------------------------------
-        # 5.1 统计相邻token对的频率
-        # --------------------------------------------------
-
-        pair_counts = Counter()
-
-        for tokens, freq in pre_token_counts.items():
-            for i in range(len(tokens) - 1):
-                pair = (tokens[i], tokens[i+1])
-                # 累加该相邻 token 对的出现频率
-                # 由于整个 pre-token 出现了 freq 次，
-                # 因此其中每个相邻 token 对的计数应增加 freq，而不是 1
-                pair_counts[pair] += freq
-
-        # 如果计数器为空，说明不存在可继续合并的相邻 token 对
-        # 即使尚未达到目标词表大小，也提前结束 BPE 训练，退出 while 循环
+        # 检查是否还存在可以合并的相邻 token 对
         if not pair_counts:
             break
 
         # --------------------------------------------------
-        # 5.2 选择最高频token对（nums: 1）
+        # 5.2.1 选择最高频token对
         # --------------------------------------------------
 
         best_pair = max(
@@ -175,7 +184,7 @@ def train_bpe(
         # 例如：(b'o', b'w')
 
         # --------------------------------------------------
-        # 5.3 更新词表和合并规则
+        # 5.2.2 更新词表和合并规则
         # --------------------------------------------------
 
         # 拼接两个 bytes 对象，生成新的 token
@@ -189,38 +198,99 @@ def train_bpe(
         merges.append(best_pair) # merges 数据类型：list[tuple[bytes, bytes]]
 
         # --------------------------------------------------
-        # 5.4 更新所有pre_token序列
+        # 5.2.3 查找并合并受影响的 pre-token
         # --------------------------------------------------
 
-        # 创建新的 Counter，用于保存合并后的 token 序列及其频率
+        # 通过反向索引找到所有包含 best_pair 的序列
+        affected_pretokens = list(pair_to_pretokens[best_pair])
+
+        # 暂存本轮合并后的新序列及其频率
         new_pre_token_counts = Counter()
 
-        # 遍历原来的所有 pre-token 序列及其出现频率
-        for tokens, freq in pre_token_counts.items():
+        # 只遍历受到本轮合并影响的 pre-token
+        for tokens in affected_pretokens:
+
+            freq = pre_token_counts[tokens]
+
             # 保存当前序列合并后的结果
-            new_tokens = [] # list形式是为了append
+            new_tokens = []
             i = 0
+
+            # 从左到右执行 BPE 合并
             while i < len(tokens):
                 if (
                     i < len(tokens) - 1
                     and (tokens[i], tokens[i + 1]) == best_pair
                 ):
-                    # 匹配成功：将两个 token 合并后的新 token 加入列表
+                    # 匹配成功：合并两个 token
                     new_tokens.append(new_token)
-                    # 两个 token 已经合并，跳过这两个位置
                     i += 2
                 else:
                     # 匹配失败：保留当前 token
                     new_tokens.append(tokens[i])
-                    # 只向后移动一个位置，继续检查
                     i += 1
 
-            # 将合并后的列表转换为元组，作为 Counter 的 key
-            # 累加原始序列的出现频率，避免相同结果被覆盖
+            # ----------------------------------------------
+            # 减去旧序列对全局 pair 频率的贡献
+            # ----------------------------------------------
+
+            old_local_counts = Counter(zip(tokens, tokens[1:]))
+
+            for pair, count in old_local_counts.items():
+
+                # 减去旧序列贡献的频率
+                pair_counts[pair] -= count * freq
+
+                # 删除全局频率为 0 的 pair
+                if pair_counts[pair] == 0:
+                    del pair_counts[pair]
+
+                # 从反向索引中移除旧序列
+                pair_to_pretokens[pair].remove(tokens)
+
+                # 如果没有其他序列包含该 pair，则删除对应索引
+                if not pair_to_pretokens[pair]:
+                    del pair_to_pretokens[pair]
+
+            # 暂存合并后的序列及其频率
             new_pre_token_counts[tuple(new_tokens)] += freq
 
-        # 用合并后的序列及其频率，替换旧的统计结果
-        pre_token_counts = new_pre_token_counts
+            # 从全局 pre_token_counts 中删除旧序列
+            pre_token_counts.pop(tokens)
+
+        # --------------------------------------------------
+        # 5.2.4 加入新序列及其统计结果
+        # --------------------------------------------------
+
+        # 遍历本轮合并产生的新序列及其频率
+        for tokens, freq in new_pre_token_counts.items():
+
+            # ----------------------------------------------
+            # 4.1 更新 pre_token_counts
+            # ----------------------------------------------
+
+            # 将新序列及其频率加入全局 Counter
+            # 使用 +=，避免相同的新序列覆盖原有频率
+            pre_token_counts[tokens] += freq
+
+            # ----------------------------------------------
+            # 4.2 更新 pair_counts
+            # ----------------------------------------------
+
+            # 统计新序列中各个相邻 pair 的出现次数
+            new_local_counts = Counter(zip(tokens, tokens[1:]))
+
+            for pair, count in new_local_counts.items():
+
+                # 将新序列对全局 pair 频率的贡献加入统计
+                pair_counts[pair] += count * freq
+
+                # ------------------------------------------
+                # 4.3 更新 pair_to_pretokens
+                # ------------------------------------------
+
+                # 建立或更新反向索引，记录包含该 pair 的新序列
+                pair_to_pretokens.setdefault(pair, set()).add(tokens)
 
     # ==================================================
     # 6. 返回词表与合并规则
