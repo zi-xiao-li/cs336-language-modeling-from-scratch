@@ -1,59 +1,33 @@
-# CS336 2025 年春季作业 1：基础（Basics）
+# Stanford CS336 — 2026 年春季课程作业
 
-有关本次作业的完整说明，请参阅作业指导文档：
-[cs336_assignment1_basics.pdf](./cs336_assignment1_basics.pdf)
+本仓库用于记录学习斯坦福大学 CS336：从零构建语言模型（Language Modeling from Scratch，Spring 2026）的过程，包括课程作业、代码实现、学习笔记及实验分析。
 
-如果你发现作业说明文档或代码中存在任何问题，欢迎在 GitHub 上提出 Issue，
-或者提交包含修复内容的 Pull Request（PR）。
+## 课程资源
 
-## 环境配置（Setup）
+- [CS336 课程官网](https://cs336.stanford.edu/)
 
-### 环境（Environment）
+## 作业进度
 
-我们使用 `uv` 管理环境，以确保可复现性、可移植性和易用性。
+| 作业 | 主题 | 完成状态 |
+|---|---|---|
+| A1 | 基础（Basics） | 进行中 |
+| A2 | 系统（Systems） | 计划中 |
+| A5 | 对齐（Alignment） | 计划中 |
 
-请在[这里](https://github.com/astral-sh/uv#installation)安装 `uv`（推荐），
-或者运行 `pip install uv` / `brew install uv`。
+## 仓库结构
 
-我们建议阅读一些关于如何使用 `uv` 管理项目的内容，
-参见[这里](https://docs.astral.sh/uv/guides/projects/#managing-dependencies)
-（你不会后悔的！）。
+- `a1/` — 作业 1：基础
+- `a2/` — 作业 2：系统（计划中）
+- `a5/` — 作业 5：对齐（计划中）
 
-现在，你可以使用以下命令运行仓库中的任何 Python 代码：
+## 学习目标
 
-```sh
-uv run <python_file_path>
-```
+- 分词技术（Tokenization）与字节对编码（BPE）
+- Transformer 模型架构与代码实现
+- 语言模型训练
+- 模型训练效率与性能优化
+- 大语言模型后训练（Post-training）与对齐（Alignment）
 
-必要时，`uv` 会自动解析环境依赖并激活相应的环境。
+## 致谢
 
-### 运行单元测试（Run unit tests）
-
-
-```sh
-uv run pytest
-```
-
-在初始状态下，所有测试都应该因为 `NotImplementedError`（尚未实现错误）而失败。
-
-为了将你自己的代码实现与测试连接起来，请完成
-[./tests/adapters.py](./tests/adapters.py) 中的相关函数。
-
-### 下载数据（Download data）
-
-下载 TinyStories 数据集和 OpenWebText 数据集的一个子集。
-
-```sh
-mkdir -p data
-cd data
-
-wget https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-train.txt
-wget https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-valid.txt
-
-wget https://huggingface.co/datasets/stanford-cs336/owt-sample/resolve/main/owt_train.txt.gz
-gunzip owt_train.txt.gz
-wget https://huggingface.co/datasets/stanford-cs336/owt-sample/resolve/main/owt_valid.txt.gz
-gunzip owt_valid.txt.gz
-
-cd ..
-```
+本仓库的初始代码及作业材料由斯坦福大学 CS336 课程提供。本仓库仅用于个人学习、代码实践及实验研究。
