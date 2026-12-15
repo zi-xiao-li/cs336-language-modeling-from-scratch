@@ -81,7 +81,7 @@ def train_bpe(
     # ==================================================
 
     num_processes = 2 # Worker 进程数量
-    num_chunks = 8     # 期望划分的 Chunk 数量
+    num_chunks = 64     # 期望划分的 Chunk 数量
 
     with open(input_path, "rb") as f:
         if "<|endoftext|>" in special_tokens:
@@ -305,3 +305,5 @@ def train_bpe(
     # ==================================================
 
     return vocab, merges
+
+

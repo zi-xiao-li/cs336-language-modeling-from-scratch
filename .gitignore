@@ -164,3 +164,16 @@ cython_debug/
 # Local development files
 .idea/
 data/
+
+# SwanLab local experiment logs
+swanlog/
+
+# Model checkpoints
+checkpoints/
+
+# Local experiment logs
+logs/
+
+# Personal project documentation
+/PROJECT_STATUS.md
+/a1/EXPERIMENT_LOG.md

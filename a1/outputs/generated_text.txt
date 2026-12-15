@@ -1,0 +1,11 @@
+Checkpoint: checkpoints/lr-1e-3-327m.pt
+Prompt: Once upon a time,
+Generated Tokens: 212
+Temperature: 0.8
+Top-p: 0.9
+Stopped by EOS: True
+
+Once upon a time, in a big green forest, there lived a little bunny named Bop. Bop loved to play with his friends. They would run, jump, and laugh all day long. Bop had a best friend named Squash. They played together all the time.
+One day, Bop and Squash saw a big tree. They wanted to climb it. Bop said, "I can climb this tree!" Squash said, "No, Bop! We are almost at the top!" But Bop wanted to try. He said, "Let's go up, Squash!"
+Bash climbed the tree. Bop climbed higher and higher. Bop felt a little scared. But Bop said, "Don't worry, Bop. We can do it!" Bop smiled and kept going.
+When they reached the top, they saw a big surprise. Behind the tree, there was a party for all their friends! The party was even more fun than There were balloons and cake. Bop and Squash were so happy. They played with their friends and ate cake together.
