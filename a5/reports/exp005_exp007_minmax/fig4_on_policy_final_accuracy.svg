@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="648" viewBox="0 0 1120 648" role="img">
+<title>Final accuracy and variation across seeds</title><desc>Step 200   ·   Small dots show seeds 0–3 from top to bottom. Large dots and bars show the mean ± 1 sample SD.</desc>
+<rect width="1120" height="648" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="16">
+<text x="48.00" y="36.00" font-size="14" fill="#126959" text-anchor="start" font-weight="700">EXP-007    /    ON-POLICY RL</text>
+<text x="1072.00" y="36.00" font-size="14" fill="#506375" text-anchor="end" font-weight="400">GSM8K    /    1,024 validation questions</text>
+<text x="48.00" y="78.00" font-size="30" fill="#162739" text-anchor="start" font-weight="700">Final accuracy and variation across seeds</text>
+<text x="48.00" y="108.00" font-size="16" fill="#506375" text-anchor="start" font-weight="400">Step 200   ·   Small dots show seeds 0–3 from top to bottom. Large dots and bars show the mean ± 1 sample SD.</text>
+<text x="48.00" y="151.00" font-size="15" fill="#162739" text-anchor="start" font-weight="700">Method</text>
+<line x1="255.00" y1="145.00" x2="283.00" y2="145.00" stroke="#516579" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="293.00" y="151.00" font-size="15" fill="#506375" text-anchor="start" font-weight="400">Standard GRPO mean  46.07%</text>
+<text x="1066.00" y="151.00" font-size="15" fill="#162739" text-anchor="end" font-weight="700">Mean (%) ± SD (pp)</text>
+<line x1="236.00" y1="170.00" x2="236.00" y2="561.00" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="236.00" y="590.00" font-size="15" fill="#506375" text-anchor="middle" font-weight="400">38%</text>
+<line x1="360.00" y1="170.00" x2="360.00" y2="561.00" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="360.00" y="590.00" font-size="15" fill="#506375" text-anchor="middle" font-weight="400">40%</text>
+<line x1="484.00" y1="170.00" x2="484.00" y2="561.00" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="484.00" y="590.00" font-size="15" fill="#506375" text-anchor="middle" font-weight="400">42%</text>
+<line x1="608.00" y1="170.00" x2="608.00" y2="561.00" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="608.00" y="590.00" font-size="15" fill="#506375" text-anchor="middle" font-weight="400">44%</text>
+<line x1="732.00" y1="170.00" x2="732.00" y2="561.00" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="732.00" y="590.00" font-size="15" fill="#506375" text-anchor="middle" font-weight="400">46%</text>
+<line x1="856.00" y1="170.00" x2="856.00" y2="561.00" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="856.00" y="590.00" font-size="15" fill="#506375" text-anchor="middle" font-weight="400">48%</text>
+<line x1="736.30" y1="170.00" x2="736.30" y2="561.00" stroke="#516579" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="48.00" y="214.00" font-size="18" fill="#192536" text-anchor="start" font-weight="700">Standard GRPO</text>
+<circle cx="780.20" cy="186.00" r="4.7" fill="#192536" stroke="white" stroke-width="1"/>
+<circle cx="677.27" cy="192.00" r="4.7" fill="#192536" stroke="white" stroke-width="1"/>
+<circle cx="731.76" cy="198.00" r="4.7" fill="#192536" stroke="white" stroke-width="1"/>
+<circle cx="755.98" cy="204.00" r="4.7" fill="#192536" stroke="white" stroke-width="1"/>
+<line x1="692.25" y1="221.00" x2="780.34" y2="221.00" stroke="#192536" stroke-width="3" stroke-dasharray="none"/>
+<line x1="692.25" y1="215.00" x2="692.25" y2="227.00" stroke="#192536" stroke-width="2.4" stroke-dasharray="none"/>
+<line x1="780.34" y1="215.00" x2="780.34" y2="227.00" stroke="#192536" stroke-width="2.4" stroke-dasharray="none"/>
+<circle cx="736.30" cy="221.00" r="7.7" fill="#192536" stroke="white" stroke-width="1.8"/>
+<text x="1066.00" y="214.00" font-size="18" fill="#162739" text-anchor="end" font-weight="700">46.07 ± 0.71</text>
+<line x1="48.00" y1="247.00" x2="1068.00" y2="247.00" stroke="#EDF1F4" stroke-width="1" stroke-dasharray="none"/>
+<text x="48.00" y="293.00" font-size="18" fill="#8449B5" text-anchor="start" font-weight="700">MaxRL</text>
+<circle cx="737.81" cy="265.00" r="4.7" fill="#8449B5" stroke="white" stroke-width="1"/>
+<circle cx="519.84" cy="271.00" r="4.7" fill="#8449B5" stroke="white" stroke-width="1"/>
+<circle cx="574.34" cy="277.00" r="4.7" fill="#8449B5" stroke="white" stroke-width="1"/>
+<circle cx="671.21" cy="283.00" r="4.7" fill="#8449B5" stroke="white" stroke-width="1"/>
+<line x1="528.36" y1="300.00" x2="723.24" y2="300.00" stroke="#8449B5" stroke-width="3" stroke-dasharray="none"/>
+<line x1="528.36" y1="294.00" x2="528.36" y2="306.00" stroke="#8449B5" stroke-width="2.4" stroke-dasharray="none"/>
+<line x1="723.24" y1="294.00" x2="723.24" y2="306.00" stroke="#8449B5" stroke-width="2.4" stroke-dasharray="none"/>
+<circle cx="625.80" cy="300.00" r="7.7" fill="#8449B5" stroke="white" stroke-width="1.8"/>
+<text x="1066.00" y="293.00" font-size="18" fill="#162739" text-anchor="end" font-weight="700">44.29 ± 1.57</text>
+<line x1="48.00" y1="326.00" x2="1068.00" y2="326.00" stroke="#EDF1F4" stroke-width="1" stroke-dasharray="none"/>
+<text x="48.00" y="372.00" font-size="18" fill="#05805D" text-anchor="start" font-weight="700">Dr. GRPO</text>
+<circle cx="556.17" cy="344.00" r="4.7" fill="#05805D" stroke="white" stroke-width="1"/>
+<circle cx="550.12" cy="350.00" r="4.7" fill="#05805D" stroke="white" stroke-width="1"/>
+<circle cx="568.28" cy="356.00" r="4.7" fill="#05805D" stroke="white" stroke-width="1"/>
+<circle cx="671.21" cy="362.00" r="4.7" fill="#05805D" stroke="white" stroke-width="1"/>
+<line x1="529.43" y1="379.00" x2="643.46" y2="379.00" stroke="#05805D" stroke-width="3" stroke-dasharray="none"/>
+<line x1="529.43" y1="373.00" x2="529.43" y2="385.00" stroke="#05805D" stroke-width="2.4" stroke-dasharray="none"/>
+<line x1="643.46" y1="373.00" x2="643.46" y2="385.00" stroke="#05805D" stroke-width="2.4" stroke-dasharray="none"/>
+<circle cx="586.45" cy="379.00" r="7.7" fill="#05805D" stroke="white" stroke-width="1.8"/>
+<text x="1066.00" y="372.00" font-size="18" fill="#162739" text-anchor="end" font-weight="700">43.65 ± 0.92</text>
+<line x1="48.00" y1="405.00" x2="1068.00" y2="405.00" stroke="#EDF1F4" stroke-width="1" stroke-dasharray="none"/>
+<text x="48.00" y="451.00" font-size="18" fill="#2468C9" text-anchor="start" font-weight="700">GRPO_constant</text>
+<circle cx="640.94" cy="423.00" r="4.7" fill="#2468C9" stroke="white" stroke-width="1"/>
+<circle cx="332.15" cy="429.00" r="4.7" fill="#2468C9" stroke="white" stroke-width="1"/>
+<circle cx="713.59" cy="435.00" r="4.7" fill="#2468C9" stroke="white" stroke-width="1"/>
+<circle cx="447.19" cy="441.00" r="4.7" fill="#2468C9" stroke="white" stroke-width="1"/>
+<line x1="358.38" y1="458.00" x2="708.56" y2="458.00" stroke="#2468C9" stroke-width="3" stroke-dasharray="none"/>
+<line x1="358.38" y1="452.00" x2="358.38" y2="464.00" stroke="#2468C9" stroke-width="2.4" stroke-dasharray="none"/>
+<line x1="708.56" y1="452.00" x2="708.56" y2="464.00" stroke="#2468C9" stroke-width="2.4" stroke-dasharray="none"/>
+<circle cx="533.47" cy="458.00" r="7.7" fill="#2468C9" stroke="white" stroke-width="1.8"/>
+<text x="1066.00" y="451.00" font-size="18" fill="#162739" text-anchor="end" font-weight="700">42.80 ± 2.82</text>
+<line x1="48.00" y1="484.00" x2="1068.00" y2="484.00" stroke="#EDF1F4" stroke-width="1" stroke-dasharray="none"/>
+<text x="48.00" y="530.00" font-size="18" fill="#C5520B" text-anchor="start" font-weight="700">RFT</text>
+<circle cx="513.79" cy="502.00" r="4.7" fill="#C5520B" stroke="white" stroke-width="1"/>
+<circle cx="271.60" cy="508.00" r="4.7" fill="#C5520B" stroke="white" stroke-width="1"/>
+<circle cx="313.98" cy="514.00" r="4.7" fill="#C5520B" stroke="white" stroke-width="1"/>
+<circle cx="568.28" cy="520.00" r="4.7" fill="#C5520B" stroke="white" stroke-width="1"/>
+<line x1="270.85" y1="537.00" x2="562.98" y2="537.00" stroke="#C5520B" stroke-width="3" stroke-dasharray="none"/>
+<line x1="270.85" y1="531.00" x2="270.85" y2="543.00" stroke="#C5520B" stroke-width="2.4" stroke-dasharray="none"/>
+<line x1="562.98" y1="531.00" x2="562.98" y2="543.00" stroke="#C5520B" stroke-width="2.4" stroke-dasharray="none"/>
+<circle cx="416.91" cy="537.00" r="7.7" fill="#C5520B" stroke="white" stroke-width="1.8"/>
+<text x="1066.00" y="530.00" font-size="18" fill="#162739" text-anchor="end" font-weight="700">40.92 ± 2.36</text>
+<text x="546.00" y="626.00" font-size="16" fill="#506375" text-anchor="middle" font-weight="400">Validation accuracy</text>
+</g>
+</svg>

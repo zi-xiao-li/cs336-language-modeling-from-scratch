@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="648" viewBox="0 0 1120 648" role="img">
+<title>Final reward by learning rate</title><desc>Step 200   ·   Mean ± 1 sample SD across matched seeds. Seed points are offset for readability.</desc>
+<rect width="1120" height="648" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="16">
+<text x="48.00" y="36.00" font-size="14" fill="#126959" text-anchor="start" font-weight="700">EXP-005    /    STANDARD GRPO</text>
+<text x="1072.00" y="36.00" font-size="14" fill="#506375" text-anchor="end" font-weight="400">GSM8K    /    1,024 validation questions</text>
+<text x="48.00" y="78.00" font-size="30" fill="#162739" text-anchor="start" font-weight="700">Final reward by learning rate</text>
+<text x="48.00" y="108.00" font-size="16" fill="#506375" text-anchor="start" font-weight="400">Step 200   ·   Mean ± 1 sample SD across matched seeds. Seed points are offset for readability.</text>
+<text x="92.00" y="145.00" font-size="15" fill="#162739" text-anchor="start" font-weight="700">Validation reward</text>
+<line x1="92.00" y1="538.77" x2="1066.00" y2="538.77" stroke="#96A9B6" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="543.77" font-size="15" fill="#506375" text-anchor="end" font-weight="400">0.0</text>
+<line x1="92.00" y1="477.64" x2="1066.00" y2="477.64" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="482.64" font-size="15" fill="#506375" text-anchor="end" font-weight="400">0.1</text>
+<line x1="92.00" y1="416.51" x2="1066.00" y2="416.51" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="421.51" font-size="15" fill="#506375" text-anchor="end" font-weight="400">0.2</text>
+<line x1="92.00" y1="355.38" x2="1066.00" y2="355.38" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="360.38" font-size="15" fill="#506375" text-anchor="end" font-weight="400">0.3</text>
+<line x1="92.00" y1="294.26" x2="1066.00" y2="294.26" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="299.26" font-size="15" fill="#506375" text-anchor="end" font-weight="400">0.4</text>
+<line x1="92.00" y1="233.13" x2="1066.00" y2="233.13" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="238.13" font-size="15" fill="#506375" text-anchor="end" font-weight="400">0.5</text>
+<line x1="92.00" y1="172.00" x2="1066.00" y2="172.00" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="177.00" font-size="15" fill="#506375" text-anchor="end" font-weight="400">0.6</text>
+<line x1="662.00" y1="139.00" x2="694.00" y2="139.00" stroke="#162739" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="678.00" cy="139.00" r="6" fill="#162739" stroke="white" stroke-width="1"/>
+<text x="704.00" y="145.00" font-size="15" fill="#162739" text-anchor="start" font-weight="400">Mean ± SD</text>
+<circle cx="855.00" cy="139.00" r="5.6" fill="#1867B8" stroke="white" stroke-width="1"/>
+<text x="868.00" y="145.00" font-size="15" fill="#162739" text-anchor="start" font-weight="400">Seed 0</text>
+<circle cx="978.00" cy="139.00" r="5.6" fill="#C5520B" stroke="white" stroke-width="1"/>
+<text x="991.00" y="145.00" font-size="15" fill="#162739" text-anchor="start" font-weight="400">Seed 1</text>
+<polyline points="208.00,338.19 579.00,257.90 950.00,480.27" fill="none" stroke="#162739" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="208.00" y1="361.83" x2="208.00" y2="314.55" stroke="#162739" stroke-width="2" stroke-dasharray="none"/>
+<line x1="200.00" y1="361.83" x2="216.00" y2="361.83" stroke="#162739" stroke-width="2" stroke-dasharray="none"/>
+<line x1="200.00" y1="314.55" x2="216.00" y2="314.55" stroke="#162739" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="208.00" cy="338.19" r="7" fill="#162739" stroke="white" stroke-width="1.5"/>
+<circle cx="191.00" cy="321.48" r="6" fill="#1867B8" stroke="white" stroke-width="1"/>
+<circle cx="225.00" cy="354.91" r="6" fill="#C5520B" stroke="white" stroke-width="1"/>
+<text x="208.00" y="301.55" font-size="17" fill="#162739" text-anchor="middle" font-weight="700">0.3281</text>
+<text x="208.00" y="590.00" font-size="16" fill="#162739" text-anchor="middle" font-weight="400">5e-6</text>
+<line x1="579.00" y1="265.08" x2="579.00" y2="250.73" stroke="#162739" stroke-width="2" stroke-dasharray="none"/>
+<line x1="571.00" y1="265.08" x2="587.00" y2="265.08" stroke="#162739" stroke-width="2" stroke-dasharray="none"/>
+<line x1="571.00" y1="250.73" x2="587.00" y2="250.73" stroke="#162739" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="579.00" cy="257.90" r="7" fill="#162739" stroke="white" stroke-width="1.5"/>
+<circle cx="562.00" cy="252.83" r="6" fill="#1867B8" stroke="white" stroke-width="1"/>
+<circle cx="596.00" cy="262.98" r="6" fill="#C5520B" stroke="white" stroke-width="1"/>
+<text x="579.00" y="237.73" font-size="17" fill="#162739" text-anchor="middle" font-weight="700">0.4595</text>
+<text x="579.00" y="590.00" font-size="16" fill="#162739" text-anchor="middle" font-weight="400">1e-5</text>
+<line x1="950.00" y1="563.00" x2="950.00" y2="397.53" stroke="#162739" stroke-width="2" stroke-dasharray="none"/>
+<line x1="942.00" y1="563.00" x2="958.00" y2="563.00" stroke="#162739" stroke-width="2" stroke-dasharray="none"/>
+<line x1="942.00" y1="397.53" x2="958.00" y2="397.53" stroke="#162739" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="950.00" cy="480.27" r="7" fill="#162739" stroke="white" stroke-width="1.5"/>
+<circle cx="933.00" cy="538.77" r="6" fill="#1867B8" stroke="white" stroke-width="1"/>
+<circle cx="967.00" cy="421.77" r="6" fill="#C5520B" stroke="white" stroke-width="1"/>
+<text x="950.00" y="384.53" font-size="17" fill="#162739" text-anchor="middle" font-weight="700">0.0957</text>
+<text x="950.00" y="590.00" font-size="16" fill="#162739" text-anchor="middle" font-weight="400">2e-5</text>
+<text x="579.00" y="626.00" font-size="16" fill="#506375" text-anchor="middle" font-weight="400">Learning rate (log scale)</text>
+</g>
+</svg>
